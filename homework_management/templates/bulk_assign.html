@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Assign Students - Homework Management{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card wide-form">
+        <h2>Bulk Assign Students to Teacher</h2>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="teacher_id">Select Teacher: <span class="required-field">*</span></label>
+                <select id="teacher_id" name="teacher_id" required>
+                    <option value="">Choose a teacher...</option>
+                    {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}">
+                        {{ teacher.full_name }} ({{ teacher.username }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% if unassigned_students %}
+                <div class="form-group">
+                    <label>Select Students: <span class="required-field">*</span></label>
+                    <p class="form-hint">Hold Ctrl (Cmd on Mac) to select multiple students</p>
+                    <select name="student_ids" multiple required size="10" class="multi-select">
+                        {% for student in unassigned_students %}
+                        <option value="{{ student.id }}">
+                            {{ student.full_name }} ({{ student.username }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Assign Selected Students</button>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            {% else %}
+                <div class="info-message">
+                    <p>No unassigned students available. All students have been assigned to teachers.</p>
+                </div>
+                <div class="form-actions">
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">Back to Users</a>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<style>
+.wide-form {
+    max-width: 600px;
+}
+
+.multi-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.required-field {
+    color: #e74c3c;
+}
+
+.form-hint {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+</style>
+{% endblock %}

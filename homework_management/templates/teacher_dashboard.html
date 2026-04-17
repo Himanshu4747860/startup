@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard - Homework Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Teacher Dashboard</h2>
+    <p><strong>Your Teacher ID:</strong> {{ session['user_id'] }}</p>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('upload_homework') }}" class="btn btn-primary">Upload New Homework</a>
+        <a href="{{ url_for('teacher_students') }}" class="btn btn-secondary">Manage My Students</a>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="homework-section">
+            <h3>Your Homework</h3>
+            {% if homework %}
+                <div class="homework-grid">
+                    {% for hw in homework %}
+                    <div class="homework-card">
+                        <h4>{{ hw.title }}</h4>
+                        <p><strong>Subject:</strong> {{ hw.subject }}</p>
+                        <p><strong>Description:</strong> {{ hw.description }}</p>
+                        {% if hw.due_date %}
+                            <p><strong>Due Date:</strong> {{ hw.due_date }}</p>
+                        {% endif %}
+                        {% if hw.file_path %}
+                            <p><strong>Attachment:</strong> <a href="{{ url_for('uploaded_file', filename=hw.file_path.split('/')[-1]) }}" target="_blank" class="file-link">📎 {{ hw.file_path.split('/')[-1].split('_', 1)[1] if '_' in hw.file_path.split('/')[-1] else hw.file_path.split('/')[-1] }}</a></p>
+                        {% endif %}
+                        <p><strong>Submissions:</strong> {{ hw.submission_count }}</p>
+                        <p><strong>Created:</strong> {{ hw.created_at }}</p>
+                        <a href="{{ url_for('view_submissions', homework_id=hw.id) }}" class="btn btn-secondary">View Submissions</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No homework uploaded yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="students-section">
+            <h3>Your Students ({{ students|length }})</h3>
+            {% if students %}
+                <div class="students-list">
+                    {% for student in students %}
+                    <div class="student-card">
+                        <h4>{{ student.full_name }}</h4>
+                        <p><strong>Username:</strong> {{ student.username }}</p>
+                        <p><strong>Email:</strong> {{ student.email }}</p>
+                        <p><strong>Status:</strong> <span class="badge">Active</span></p>
+                        <p><strong>Submissions:</strong> <span class="submission-badge">{{ student.submission_count }}</span></p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No students assigned yet.</p>
+                    <p><small>Contact administrator to assign students to your class.</small></p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.submission-badge {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #27ae60;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.empty-state {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px dashed #e9ecef;
+}
+
+.empty-state p {
+    margin: 0.5rem 0;
+}
+</style>
+{% endblock %}

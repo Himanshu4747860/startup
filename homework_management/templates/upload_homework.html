@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Homework - Homework Management{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>Upload New Homework</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="due_date">Due Date (optional):</label>
+                <input type="date" id="due_date" name="due_date">
+            </div>
+
+            <div class="form-group">
+                <label for="homework_file">Upload File (optional):</label>
+                <input type="file" id="homework_file" name="homework_file" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+                <small class="file-info">Allowed formats: PDF, DOC, DOCX, TXT, JPG, JPEG, PNG</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Upload Homework</button>
+                <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

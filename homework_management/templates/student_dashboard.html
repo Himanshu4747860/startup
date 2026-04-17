@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Homework Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Student Dashboard</h2>
+
+    <div class="join-teacher-section">
+        <h3>Join a Teacher</h3>
+        <form method="POST" action="{{ url_for('join_teacher') }}">
+            <label for="teacher_id">Enter Teacher ID:</label>
+            <input type="number" name="teacher_id" id="teacher_id" required placeholder="e.g., 2">
+            <button type="submit" class="btn btn-primary">Join Teacher</button>
+        </form>
+    </div>
+
+    {% if has_teacher %}
+        <div class="teacher-info">
+            <h3>Your Teacher</h3>
+            <p><strong>Name:</strong> {{ teacher.full_name }}</p>
+            <p><strong>Username:</strong> {{ teacher.username }}</p>
+        </div>
+
+        <div class="homework-list">
+            <h3>Homework Assignments</h3>
+            {% if homework %}
+                <div class="homework-grid">
+                    {% for hw in homework %}
+                    <div class="homework-card">
+                        <h4>{{ hw.title }}</h4>
+                        <p><strong>Subject:</strong> {{ hw.subject }}</p>
+                        <p><strong>Teacher:</strong> {{ hw.teacher_name }}</p>
+                        <p><strong>Description:</strong> {{ hw.description }}</p>
+                        {% if hw.due_date %}
+                            <p><strong>Due Date:</strong> {{ hw.due_date }}</p>
+                        {% endif %}
+                        {% if hw.file_path %}
+                            <p><strong>Attachment:</strong> <a href="{{ url_for('uploaded_file', filename=hw.file_path.split('/')[-1]) }}" target="_blank" class="file-link">📎 {{ hw.file_path.split('/')[-1].split('_', 1)[1] if '_' in hw.file_path.split('/')[-1] else hw.file_path.split('/')[-1] }}</a></p>
+                        {% endif %}
+                        <p><strong>Created:</strong> {{ hw.created_at }}</p>
+
+                        {% if submissions[hw.id] %}
+                            <div class="submission-status submitted">
+                                <p>✅ Submitted on {{ submissions[hw.id].timestamp }}</p>
+                                <form method="POST" action="{{ url_for('submit_homework', homework_id=hw.id) }}">
+                                    <textarea name="answer" rows="4" placeholder="Update your answer...">{{ submissions[hw.id].answer }}</textarea>
+                                    <button type="submit" class="btn btn-primary">Update Submission</button>
+                                </form>
+                            </div>
+                        {% else %}
+                            <div class="submission-status not-submitted">
+                                <p>❌ Not submitted yet</p>
+                                <form method="POST" action="{{ url_for('submit_homework', homework_id=hw.id) }}">
+                                    <textarea name="answer" rows="4" placeholder="Enter your answer..." required></textarea>
+                                    <button type="submit" class="btn btn-primary">Submit Homework</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No homework available from your teacher.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}My Students - Homework Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>My Students</h2>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="add-student-section">
+        <h3>Add New Student</h3>
+        <form method="POST" action="{{ url_for('add_student') }}">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required minlength="3" maxlength="50">
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="full_name">Full Name:</label>
+                <input type="text" id="full_name" name="full_name" required minlength="2" maxlength="100">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary">Create Student</button>
+        </form>
+    </div>
+
+    {% if students %}
+        <div class="students-section">
+            <h3>Assigned Students ({{ students|length }})</h3>
+            <div class="students-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Assigned Date</th>
+                            <th>Submissions</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.full_name }}</td>
+                            <td>{{ student.username }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.assigned_at[:10] }}</td>
+                            <td><span class="badge">{{ student.submission_count }}</span></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('remove_student', student_id=student.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-small btn-danger" onclick="return confirm('Remove this student?')">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="info-message">
+            <p>You don't have any students yet. Use the form above to add students to your class.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

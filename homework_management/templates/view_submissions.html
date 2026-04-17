@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}View Submissions - Homework Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Submissions for: {{ homework.title }}</h2>
+    <p><strong>Subject:</strong> {{ homework.subject }}</p>
+    <p><strong>Description:</strong> {{ homework.description }}</p>
+
+    <div class="submissions-list">
+        <h3>Student Submissions</h3>
+        {% if submissions %}
+            {% for submission in submissions %}
+            <div class="submission-card">
+                <h4>{{ submission.username }}</h4>
+                <p><strong>Submitted:</strong> {{ submission.timestamp }}</p>
+                <div class="submission-answer">
+                    <h5>Answer:</h5>
+                    <p>{{ submission.answer }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No submissions yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Homework Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ stats.teacher_count }}</h3>
+            <p>Teachers</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.student_count }}</h3>
+            <p>Students</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.homework_count }}</h3>
+            <p>Homework Assignments</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.submission_count }}</h3>
+            <p>Total Submissions</p>
+        </div>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-primary">Manage Users</a>
+        <a href="{{ url_for('register') }}" class="btn btn-secondary">Add New User</a>
+    </div>
+
+    <div class="recent-users">
+        <h3>Recent Users</h3>
+        {% if recent_users %}
+            <div class="users-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in recent_users %}
+                        <tr>
+                            <td>{{ user.full_name }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td><span class="role-badge role-{{ user.role }}">{{ user.role.title() }}</span></td>
+                            <td>{{ user.created_at[:10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>No users registered yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
